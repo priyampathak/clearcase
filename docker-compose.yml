@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  # MailHog - Email testing tool for local development
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: clearcase-mailhog
+    ports:
+      - '1025:1025' # SMTP server
+      - '8025:8025' # Web UI
+    networks:
+      - clearcase-network
+    restart: unless-stopped
+
+networks:
+  clearcase-network:
+    driver: bridge
